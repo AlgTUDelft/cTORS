@@ -1,7 +1,9 @@
-FROM gcc AS base
+FROM ubuntu:24.04 AS base
 
 # docker build -t tors-base .
 # docker run --network="host" --rm -it tors-base /bin/bash
+
+ENV DEBIAN_FRONTEND noninteractive
 
 RUN apt-get clean && apt-get update && apt-get install -y locales
 RUN echo "en_US.UTF-8 UTF-8" > /etc/locale.gen && \
@@ -10,29 +12,25 @@ ENV LC_ALL en_US.UTF-8
 ENV LANG en_US.UTF-8
 ENV LANGUAGE en_US.UTF-8
 ENV SHELL /bin/bash
-ENV DEBIAN_FRONTEND noninteractive
 
 # switch to bash within the container so ROS sourcing is easy in build commands
 SHELL ["/bin/bash", "-c"]
 
-#Install Git, curl and make
+# Install build toolchain, git (needed for CMake FetchContent of pybind11/doctest),
+# and protobuf via apt instead of building it from source: this pulls in only the
+# C++ runtime/compiler we need (not every language binding) and is much faster
+# than a from-source ./configure && make build.
 RUN apt-get update && \
-    apt-get install -y curl make autoconf automake libtool g++ unzip && \
-    apt-get install -y cmake && \
-    apt-get install -y python3-dev python3-pip && \
+    apt-get install -y \
+        build-essential \
+        ca-certificates \
+        cmake \
+        git \
+        libprotobuf-dev \
+        protobuf-compiler \
+        python3-dev \
+        python3-pip && \
     apt-get clean
-
-#install protobuf
-RUN mkdir /protobuf
-WORKDIR /protobuf
-RUN curl -L -o protobuf.zip https://github.com/protocolbuffers/protobuf/releases/download/v3.15.6/protobuf-cpp-3.15.6.zip 
-RUN unzip protobuf.zip
-WORKDIR /protobuf/protobuf-3.15.6
-RUN ./configure
-RUN make
-RUN make check; exit 0
-RUN make install
-RUN ldconfig
 
 FROM base as build_ctors
 # Copy files needed for build -- this is a bit rough, but works for now
@@ -52,9 +50,12 @@ WORKDIR /ctors
 
 
 #install requirements
-RUN python3 -m pip install -r TORS/requirements
-#RUN python3 -m pip install -r TORS/requirements-gym --no-cache-dir #--no-cache-dir to prevent out of memory errors
-RUN python3 -m pip install -r TORS/requirements-visualizer
+# --break-system-packages: Ubuntu 24.04's python3-pip refuses system-wide installs
+# (PEP 668) by default; this is a container image with no other consumer of the
+# system python, so that protection isn't needed here.
+RUN python3 -m pip install --break-system-packages -r TORS/requirements
+#RUN python3 -m pip install --break-system-packages -r TORS/requirements-gym --no-cache-dir #--no-cache-dir to prevent out of memory errors
+RUN python3 -m pip install --break-system-packages -r TORS/requirements-visualizer
 
 
 #Build cTORS
