@@ -1,2 +1,3 @@
-pyserde[all]
+pyserde[all]==0.13.2
 orjson
+rich
