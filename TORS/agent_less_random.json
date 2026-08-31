@@ -1,0 +1,10 @@
+{
+	"class": "planner.greedy_planner.GreedyPlanner",
+	"seed": 42,
+	"verbose": 1,
+
+	"agent_specific": {
+		"epsilon": 0.1
+	}
+}
+

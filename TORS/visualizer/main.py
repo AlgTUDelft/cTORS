@@ -13,11 +13,8 @@ from plan import Plan
 layout = "Demo"
 scenario = "scenario.json"
 
-# layout = "KleineBinckhorstVisualizer"
+# layout = "TwoTrack"
 # scenario = "scenario.json"
-
-# layout = "shuffleboard"
-# scenario = "scenarios/INSTANCE_76685_0_feasible.json"
 
 path_dir = os.path.dirname(__file__)
 data_path = str(Path(path_dir).parent.parent) + "/data/" + layout + "/"

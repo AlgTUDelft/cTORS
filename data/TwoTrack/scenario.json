@@ -1,0 +1,97 @@
+{
+	"nonServiceTraffic": [],
+	"disabledTrackPart": [],
+	"workers": [],
+	"in": [
+		{
+			"time": "10",
+			"id": "11111",
+			"sideTrackPart": "4",
+			"parkingTrackPart": "1",
+			"members": [
+				{
+					"id": "2422",
+					"typeDisplayName": "SLT4",
+					"tasks": []
+				}
+			]
+		},
+		{
+			"time": "150",
+			"id": "33333",
+			"sideTrackPart": "4",
+			"parkingTrackPart": "1",
+			"members": [
+				{
+					"id": "2301",
+					"typeDisplayName": "SNG3",
+					"tasks": []
+				}
+			]
+		}
+	],
+	"out": [
+		{
+		  "time": "878",
+		  "id": "11111",
+		  "sideTrackPart": "4",
+		  "parkingTrackPart": "1",
+		  "members": [
+			{
+			  "id": "2422",
+			  "typeDisplayName": "SLT4",
+			  "tasks": []
+			}
+		  ]
+		},
+		{
+			"time": "1000",
+			"id": "33333",
+			"sideTrackPart": "4",
+			"parkingTrackPart": "1",
+			"members": [
+				{
+					"id": "2301",
+					"typeDisplayName": "SNG3",
+					"tasks": []
+				}
+			]
+		}
+	],
+	"startTime": "0",
+	"endTime": "1500",
+	"inStanding": [],
+	"outStanding": [],
+	"trainUnitTypes": [
+		{
+		  "displayName": "SLT4",
+		  "carriages": 4,
+		  "length": 70,
+		  "combineDuration": "180",
+		  "splitDuration": "120",
+		  "backNormTime": "120",
+		  "backAdditionTime": "16",
+		  "travelSpeed": "0",
+		  "startUpTime": "0",
+		  "typePrefix": "SLT",
+		  "needsLoco": false,
+		  "isLoco": false,
+		  "needsElectricity": true
+		},
+				{
+		  "displayName": "SNG3",
+		  "carriages": 3,
+		  "length": 35,
+		  "combineDuration": "180",
+		  "splitDuration": "120",
+		  "backNormTime": "120",
+		  "backAdditionTime": "16",
+		  "travelSpeed": "0",
+		  "startUpTime": "0",
+		  "typePrefix": "SNG",
+		  "needsLoco": false,
+		  "isLoco": false,
+		  "needsElectricity": true
+		}
+	]
+}

@@ -1,0 +1,10 @@
+{
+	"data folder": "/workspaces/msc-thesis/cTORS/data/LargerInstance",
+	"scenario": "/workspaces/msc-thesis/cTORS/data/LargerInstance/scenario.json",
+	"verbose": 1,
+	"time_limit": 10,
+	"generator": {
+		"class": "manager.scenario_generator.ScenarioGeneratorFromFile",
+		"match_outgoing_trains": true
+	}
+}

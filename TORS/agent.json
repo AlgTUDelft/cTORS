@@ -1,15 +1,484 @@
 {
-	"comment1": "planner.random_planner.RandomPlanner",
-	"class": "planner.greedy_planner.GreedyPlanner",
-	"comment2": "planner.rl_planner.RLPlanner",
-	"seed": 38,
-	"verbose": 1,
-	
-	"planner.rl_planner.RLPlanner": {
-		"model_save": "ppo_tors",
-		"converter": {
-			"class": "rl.conv.TORSConverter"
-		}
-	}
+    "agent_specific": {
+        "epsilon": 1,
+        "existing_plan": [
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "30",
+                "task": {
+                    "type": {
+                        "predefined": "Arrive"
+                    }
+                },
+                "suggestedStartingTime": "30"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "30",
+                "task": {
+                    "type": {
+                        "predefined": "BeginMove"
+                    }
+                },
+                "suggestedStartingTime": "30"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "214",
+                "task": {
+                    "type": {
+                        "predefined": "Walking"
+                    }
+                },
+                "suggestedStartingTime": "30",
+                "minimumDuration": "184"
+            },
+            {
+                "trainUnitIds": [
+                    "2301"
+                ],
+                "suggestedFinishingTime": "150",
+                "task": {
+                    "type": {
+                        "predefined": "Arrive"
+                    }
+                },
+                "suggestedStartingTime": "150"
+            },
+            {
+                "trainUnitIds": [
+                    "2301"
+                ],
+                "suggestedFinishingTime": "318",
+                "task": {
+                    "type": {
+                        "predefined": "Walking"
+                    }
+                },
+                "suggestedStartingTime": "150",
+                "minimumDuration": "168"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "214",
+                "task": {
+                    "type": {
+                        "predefined": "EndMove"
+                    }
+                },
+                "suggestedStartingTime": "214"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "398",
+                "task": {
+                    "type": {
+                        "predefined": "Walking"
+                    }
+                },
+                "suggestedStartingTime": "214",
+                "minimumDuration": "184"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "398",
+                "task": {
+                    "type": {
+                        "predefined": "BeginMove"
+                    }
+                },
+                "suggestedStartingTime": "398"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "488",
+                "suggestedStartingTime": "398",
+                "minimumDuration": "90",
+                "movement": {
+                    "fromSide": "B",
+                    "path": [
+                        "1",
+                        "7",
+                        "2"
+                    ],
+                    "toSide": "B"
+                }
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "672",
+                "task": {
+                    "type": {
+                        "predefined": "Walking"
+                    }
+                },
+                "suggestedStartingTime": "488",
+                "minimumDuration": "184"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "856",
+                "task": {
+                    "type": {
+                        "predefined": "Walking"
+                    }
+                },
+                "suggestedStartingTime": "672",
+                "minimumDuration": "184"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "1040",
+                "task": {
+                    "type": {
+                        "predefined": "Walking"
+                    }
+                },
+                "suggestedStartingTime": "856",
+                "minimumDuration": "184"
+            },
+            {
+                "trainUnitIds": [
+                    "2301"
+                ],
+                "suggestedFinishingTime": "1000",
+                "task": {
+                    "type": {
+                        "predefined": "Exit"
+                    }
+                },
+                "suggestedStartingTime": "1000"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "1130",
+                "suggestedStartingTime": "1040",
+                "minimumDuration": "90",
+                "movement": {
+                    "fromSide": "A",
+                    "path": [
+                        "2",
+                        "7",
+                        "1"
+                    ],
+                    "toSide": "B"
+                }
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "1314",
+                "task": {
+                    "type": {
+                        "predefined": "Walking"
+                    }
+                },
+                "suggestedStartingTime": "1130",
+                "minimumDuration": "184"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "1314",
+                "task": {
+                    "type": {
+                        "predefined": "EndMove"
+                    }
+                },
+                "suggestedStartingTime": "1314"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "1314",
+                "task": {
+                    "type": {
+                        "predefined": "BeginMove"
+                    }
+                },
+                "suggestedStartingTime": "1314"
+            },
+            {
+                "trainUnitIds": [
+                    "2422"
+                ],
+                "suggestedFinishingTime": "1314",
+                "task": {
+                    "type": {
+                        "predefined": "Exit"
+                    }
+                },
+                "suggestedStartingTime": "1314"
+            }
+        ]
+    },
+    "class": "planner.greedy_planner.GreedyPlanner",
+    "verbose": 1,
+    "seed": 42,
+    "existing_plan": [
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "Arrive"
+                }
+            }
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "BeginMove"
+                }
+            }
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "Walking"
+                }
+            },
+            "minimumDuration": "200"
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "Walking"
+                }
+            },
+            "minimumDuration": "200"
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "movement": {
+                "fromSide": "A",
+                "path": [
+                    "1",
+                    "2"
+                ],
+                "toSide": "B"
+            }
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "movement": {
+                "fromSide": "B",
+                "path": [
+                    "2",
+                    "3"
+                ],
+                "toSide": "B"
+            }
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "Walking"
+                }
+            },
+            "minimumDuration": "200"
+        },
+        {
+            "trainUnitIds": [
+                "2"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "Arrive"
+                }
+            }
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "movement": {
+                "fromSide": "A",
+                "path": [
+                    "3",
+                    "2"
+                ],
+                "toSide": "B"
+            }
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "Walking"
+                }
+            },
+            "minimumDuration": "200"
+        },
+        {
+            "trainUnitIds": [
+                "2"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "BeginMove"
+                }
+            }
+        },
+        {
+            "trainUnitIds": [
+                "2"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "Walking"
+                }
+            },
+            "minimumDuration": "200"
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "EndMove"
+                }
+            }
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "Walking"
+                }
+            },
+            "minimumDuration": "200"
+        },
+        {
+            "trainUnitIds": [
+                "2"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "EndMove"
+                }
+            }
+        },
+        {
+            "trainUnitIds": [
+                "2"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "Walking"
+                }
+            },
+            "minimumDuration": "200"
+        },
+        {
+            "trainUnitIds": [
+                "2"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "BeginMove"
+                }
+            }
+        },
+        {
+            "trainUnitIds": [
+                "2"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "Exit"
+                }
+            }
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "BeginMove"
+                }
+            }
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "movement": {
+                "fromSide": "A",
+                "path": [
+                    "2",
+                    "1"
+                ],
+                "toSide": "B"
+            }
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "EndMove"
+                }
+            }
+        },
+        {
+            "trainUnitIds": [
+                "1"
+            ],
+            "task": {
+                "type": {
+                    "predefined": "Exit"
+                }
+            }
+        }
+    ]
 }
-
